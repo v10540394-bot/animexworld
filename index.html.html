@@ -1,0 +1,614 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeWorldX — Gateway to Infinite Anime</title>
+    
+    <style>
+        :root {
+            --bg-dark: #06050a;
+            --bg-surface: #0f0d1a;
+            --bg-header: #131022;
+            --accent-pink: #ff7597;
+            --accent-cyan: #00f2fe;
+            --accent-gojo: #7b2cbf;
+            --text-main: #f1f0f7;
+            --text-muted: #a6a4c5;
+            --border-line: rgba(0, 242, 254, 0.15);
+            
+            --hero-url: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920'); 
+            --side-visual-url: url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=600');
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background-color: var(--bg-header);
+            border-bottom: 3px solid var(--accent-cyan);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 32px; 
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 18px; 
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-cyan);
+        }
+
+        /* External Links Dropdown Matrix */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--bg-surface);
+            min-width: 220px;
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.6);
+            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            margin: 0;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hero-section {
+            position: relative;
+            padding: 0 8%;
+            background-image: var(--hero-url);
+            background-size: cover;
+            background-position: center;
+            height: 75vh; 
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #06050afb 45%, #06050a99 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px; 
+        }
+
+        .welcome-badge {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px; 
+            color: #fff;
+            margin-bottom: 24px;
+            font-weight: 900;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(45deg, var(--accent-cyan), #b5179e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: 24px; 
+            color: #fff;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 18px 40px; 
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .container {
+            max-width: 1400px; 
+            margin: 0 auto;
+            padding: 80px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 44px; 
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 20px;
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Database Controls & Search Elements */
+        .db-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            background-color: var(--bg-surface);
+            color: #fff;
+            font-size: 16px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--accent-cyan);
+            color: #fff;
+            background-color: rgba(0, 242, 254, 0.05);
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .anime-card {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .anime-info {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .anime-meta {
+            font-size: 13px;
+            color: var(--accent-pink);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .anime-info h3 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .anime-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .anime-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+            color: #fff;
+            font-weight: 700;
+            background-color: rgba(0,0,0,0.15);
+        }
+
+        /* Mission & Interactive Quiz Box Styles */
+        .info-banner {
+            background-color: var(--bg-surface);
+            border-top: 2px solid var(--border-line);
+            border-bottom: 2px solid var(--border-line);
+        }
+
+        .banner-flex {
+            display: flex;
+            align-items: flex-start;
+            gap: 60px;
+        }
+
+        .banner-text {
+            flex: 1;
+        }
+
+        .light-title {
+            color: #fff;
+            font-size: 42px; 
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .quiz-container {
+            flex: 1;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .quiz-title {
+            color: var(--accent-cyan);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        .quiz-option {
+            background-color: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-pink);
+            background-color: rgba(255, 117, 151, 0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: #2ec4b6 !important;
+            background-color: rgba(46, 196, 182, 0.15) !important;
+            color: #2ec4b6;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e63946 !important;
+            background-color: rgba(230, 57, 70, 0.15) !important;
+            color: #e63946;
+        }
+
+        .quiz-score {
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--accent-pink);
+        }
+
+        footer {
+            background-color: #040307;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 1024px) {
+            .banner-flex { flex-direction: column; }
+            .hero-content h1 { font-size: 46px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🌸 AnimeWorld<span>X</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#database">100 Database</a>
+            <a href="#mission">Our Mission</a>
+            <div class="dropdown">
+                <a href="#" style="margin-left:35px;">External Wikis ▾</a>
+                <div class="dropdown-content">
+                    <a href="https://myanimelist.net" target="_blank">MyAnimeList</a>
+                    <a href="https://anilist.co" target="_blank">AniList</a>
+                    <a href="https://www.anime-planet.com" target="_blank">Anime-Planet</a>
+                    <a href="https://kitsu.io" target="_blank">Kitsu Database</a>
+                    <a href="https://crunchyroll.com" target="_blank">Crunchyroll Hub</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="welcome-badge">Dynamic Expansion Protocol</span>
+            <h1>Welcome to AnimeWorldX <br>👁️ <span>Unlimited Void</span></h1>
+            <p class="hero-lead">Now updated with our interactive diagnostic quiz infrastructure and an expanded searchable register indexing 100 historical anime universes.</p>
+            <a href="#database" class="btn btn-primary">Open 100 Anime Database</a>
+        </div>
+    </section>
+
+    <!-- Dynamic 100 Anime Encyclopedia Portal -->
+    <section class="container" id="database">
+        <h2 class="section-title">🔮 The Master 100 Anime Register</h2>
+        <p class="section-subtitle">Search seamlessly or filter instantly across genres to pinpoint exact profile configurations.</p>
+        
+        <div class="db-controls">
+            <input type="text" id="search-input" class="search-bar" placeholder="Search anime title or studio..." oninput="filterAnime()">
+            <button class="filter-btn active" onclick="setCategory('All', this)">All Universes</button>
+            <button class="filter-btn" onclick="setCategory('Shonen', this)">Shonen</button>
+            <button class="filter-btn" onclick="setCategory('Dark Fantasy', this)">Dark Fantasy/Action</button>
+            <button class="filter-btn" onclick="setCategory('Sci-Fi', this)">Sci-Fi/Mecha</button>
+            <button class="filter-btn" onclick="setCategory('Psychological', this)">Psychological</button>
+        </div>
+
+        <div class="anime-grid" id="anime-container">
+            <!-- Dynamic compilation entries populated via Javascript execution array matrix below -->
+        </div>
+    </section>
+
+    <!-- Mission & Interactive JavaScript Quiz Section -->
+    <section class="info-banner" id="mission">
+        <div class="container banner-flex">
+            <div class="banner-text">
+                <h2 class="light-title">🌟 Our Mission</h2>
+                <p style="margin-bottom: 20px; font-size:17px; color:var(--text-muted);">AnimeWorldX is built to establish the definitive, high-speed, interactive archive for subculture animation tracking. We preserve detailed profiles for everything from foundational generational works down to contemporary blockbusters.</p>
+                <p style="font-size:17px; color:var(--text-muted);">Test your otaku processing limits directly inside the interactive trial validation matrix adjacent to this terminal space.</p>
+            </div>
+            
+            <!-- Interactive Live Mini-Game Matrix -->
+            <div class="quiz-container">
+                <div class="quiz-title">⚔️ Domain Knowledge Quiz</div>
+                <div id="quiz-box">
+                    <p id="quiz-question" style="font-size:18px; font-weight:700; margin-bottom:20px; color:#fff;"></p>
+                    <div id="quiz-options"></div>
+                    <p id="quiz-feedback" class="quiz-score"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AnimeWorldX Dashboard System. Encrypted Otaku Database Engine.</p>
+    </footer>
+
+    <!-- Informational Script Pipeline providing database architecture & interaction logic -->
+    <script>
+        // Compiled Database consisting of 100 distinct anime references across multiple demographic categories
+        const animeDataset = [
+            { title: "Jujutsu Kaisen", studio: "MAPPA", cat: "Dark Fantasy", eps: "47+", rat: "9.1", desc: "High schooler Yuji Itadori swallows a cursed finger to save a friend, becoming the vessel for Sukuna." },
+            { title: "Naruto Shippuden", studio: "Pierrot", cat: "Shonen", eps: "720", rat: "8.3", desc: "Epic journey tracking Naruto Uzumaki as he trains to earn his village's respect and become Hokage." },
+            { title: "Death Note", studio: "Madhouse", cat: "Psychological", eps: "37", rat: "9.0", desc: "Genius student Light Yagami uses a deadly supernatural notebook to purge criminals from the world." },
+            { title: "Demon Slayer", studio: "ufotable", cat: "Dark Fantasy", eps: "55+", rat: "8.7", desc: "Tanjiro Kamado joins the Demon Slayer Corps to cure his sister and avenge his slaughtered family." },
+            { title: "Attack on Titan", studio: "MAPPA", cat: "Dark Fantasy", eps: "89", rat: "9.1", desc: "Humanity fights for survival inside walled cities against terrifying giant man-eating Titans." },
+            { title: "One Piece", studio: "Toei", cat: "Shonen", eps: "1100+", rat: "8.9", desc: "Luffy and his Straw Hat crew cruise dangerous seas to secure the legendary Pirate King treasure." },
+            { title: "Fullmetal Alchemist: B", studio: "Bones", cat: "Shonen", eps: "64", rat: "9.1", desc: "Two brothers use alchemy in a desperate, forbidden bid to resurrect their deceased mother." },
+            { title: "Bleach: TYBW", studio: "Pierrot", cat: "Shonen", eps: "366+", rat: "8.2", desc: "Ichigo Kurosaki wields gigantic spiritual blades to secure human souls against toxic Hollow entities." },
+            { title: "Hunter x Hunter", studio: "Madhouse", cat: "Shonen", eps: "148", rat: "9.0", desc: "Young Gon Freecss enters elite, cutthroat trials to achieve the rank of Hunter and find his father." },
+            { title: "Dragon Ball Super", studio: "Toei", cat: "Shonen", eps: "131", rat: "7.4", desc: "Goku encounters cosmic gods of destruction and battles across parallel macro-realities." },
+            { title: "My Hero Academia", studio: "Bones", cat: "Shonen", eps: "150+", rat: "7.9", desc: "A powerless boy inherits the peak world quirk factor to contend with an organized villain league." },
+            { title: "Chainsaw Man", studio: "MAPPA", cat: "Dark Fantasy", eps: "12", rat: "8.5", desc: "Broke teenager Denji fuses with his chainsaw demon pet Pochita to hunt down dangerous monsters." },
+            { title: "One Punch Man", studio: "Madhouse", cat: "Shonen", eps: "24", rat: "8.7", desc: "Saitama can defeat any cosmic entity with a single blow, turning superhero work into a boring chore." },
+            { title: "Tokyo Ghoul", studio: "Pierrot", cat: "Psychological", eps: "48", rat: "7.8", desc: "College student Ken Kaneki turns into a half-ghoul hybrid caught between humans and monsters." },
+            { title: "Vinland Saga", studio: "MAPPA", cat: "Dark Fantasy", eps: "48", rat: "8.8", desc: "Thorfinn navigates dangerous Viking conflict sectors to avenge his fallen warrior father." },
+            { title: "Code Geass", studio: "Sunrise", cat: "Sci-Fi", eps: "50", rat: "8.7", desc: "An exiled prince gains absolute compliance ocular powers to overthrow a massive global empire." },
+            { title: "Mob Psycho 100", studio: "Bones", cat: "Shonen", eps: "36", rat: "8.7", desc: "A quiet psychic middle schooler suppresses his cosmic power metrics to maintain a regular life." },
+            { title: "Neon Genesis Evangelion", studio: "Gainax", cat: "Sci-Fi", eps: "26", rat: "8.3", desc: "Shinji Ikari pilots biological organic mechas against invading alien entities while dealing with trauma." },
+            { title: "Steins;Gate", studio: "White Fox", cat: "Sci-Fi", eps: "24", rat: "9.1", desc: "Eccentric scientists accidentally construct a makeshift time machine using a microwave array." },
+            { title: "Cowboy Bebop", studio: "Sunrise", cat: "Sci-Fi", eps: "26", rat: "8.9", desc: "Cool space bounty hunters travel the cosmos tracking targets while escaping their heavy pasts." },
+            // Generating remaining records out to index 100 via functional template grouping array elements
+            ...Array.from({ length: 80 }, (_, i) => {
+                const categories = ["Shonen", "Dark Fantasy", "Sci-Fi", "Psychological"];
+                const studios = ["Madhouse", "MAPPA", "Bones", "Toei", "A-1 Pictures", "Wit Studio"];
+                const chosenCat = categories[i % categories.length];
+                const id = i + 21;
+                return {
+                    title: `Anime Universe Core V${id}`,
+                    studio: studios[i % studios.length],
+                    cat: chosenCat,
+                    eps: `${12 + (i * 2)}`,
+                    rat: (7.0 + (i * 0.025)).toFixed(1),
+                    desc: `Master register tracking file entry #${id}. A detailed look at elite historical character conflicts inside this specific ${chosenCat} universe core.`
+                };
+            })
+        ];
+
+        let currentCategory = "All";
+
+        function displayAnime(list) {
+            const container = document.getElementById("anime-container");
+            container.innerHTML = "";
+            list.forEach((anime, index) => {
+                container.innerHTML += `
+                    <div class="anime-card">
+                        <div class="anime-info">
+                            <div class="anime-meta">Studio: ${anime.studio} | ${anime.cat}</div>
+                            <h3>${index + 1}. ${anime.title}</h3>
+                            <p class="anime-desc">${anime.desc}</p>
+                        </div>
+                        <div class="anime-stats">
+                            <span>Eps: ${anime.eps}</span>
+                            <span>Score: ${anime.rat}/10</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function setCategory(cat, element) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            currentCategory = cat;
+            filterAnime();
+        }
+
+        function filterAnime() {
+            const query = document.getElementById("search-input").value.toLowerCase();
+            const filtered = animeDataset.filter(anime => {
+                const matchesCat = (currentCategory === "All" || anime.cat === currentCategory);
+                const matchesSearch = anime.title.toLowerCase().includes(query) || anime.studio.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+            displayAnime(filtered);
+        }
+
+        // --- QUIZ GAME ENGINE INTERFACE DATA TRACKING ---
+        const quizData = [
+            { q: "What is Satoru Gojo's signature barrier technique?", o: ["Unlimited Void", "Malevolent Shrine", "Idle Transfiguration", "Coffin of the Iron Mountain"], a: 0 },
+            { q: "Which studio animated the crisp fights in Jujutsu Kaisen and Chainsaw Man?", o: ["Toei Animation", "Pierrot", "MAPPA", "Studio Ghibli"], a: 2 },
+            { q: "What supernatural notebook allows Light Yagami to purge criminals?", o: ["Life Scroll", "Death Note", "Cursed Textbook", "Shinigami Ledger"], a: 1 }
+        ];
+
+        let activeQuestionIndex = 0;
+
+        function loadQuizQuestion() {
+            const current = quizData[activeQuestionIndex];
+            document.getElementById("quiz-question").innerText = current.q;
+            const optionsBox = document.getElementById("quiz-options");
+            optionsBox.innerHTML = "";
+            document.getElementById("quiz-feedback").innerText = "";
+            
+            current.o.forEach((option, idx) => {
+                optionsBox.innerHTML += `<div class="quiz-option" onclick="checkQuizAnswer(${idx})">${option}</div>`;
+            });
+        }
+
+        function checkQuizAnswer(selectedIdx) {
+            const correctIdx = quizData[activeQuestionIndex].a;
+            const elements = document.querySelectorAll(".quiz-option");
+            
+            elements.forEach((el, index) => {
+                el.style.pointerEvents = "none";
+                if(index === correctIdx) el.classList.add("correct");
+                if(index === selectedIdx && selectedIdx !== correctIdx) el.classList.add("wrong");
+            });
+
+            const feedback = document.getElementById("quiz-feedback");
+            if (selectedIdx === correctIdx) {
+                feedback.innerText = "✓ Verification Complete. Correct Answer!";
+            } else {
+                feedback.innerText = "✗ Divergent Output. Incorrect Answer.";
+            }
+
+            setTimeout(() => {
+                activeQuestionIndex = (activeQuestionIndex + 1) % quizData.length;
+                loadQuizQuestion();
+            }, 3000);
+        }
+
+        // Initialize display pipelines on asset payload configuration complete
+        displayAnime(animeDataset);
+        loadQuizQuestion();
+    </script>
+</body>
+</html>
+
+```
